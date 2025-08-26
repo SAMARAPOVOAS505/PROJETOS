@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog de Informativos - Leal Cobranças</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📰 Blog de Informativos</h1>
+            <p>Mantenha-se atualizado com as últimas novidades da Leal Cobranças</p>
+        </div>
+
+        <div class="nav-menu">
+            <a href="#" class="nav-btn">🏠 Intranet</a>
+            <a href="#" class="nav-btn active">📰 Blog</a>
+            <a href="#" class="nav-btn">📅 Sala de Reuniões</a>
+            <a href="#" class="nav-btn">📋 Documentos</a>
+            <a href="#" class="nav-btn">💼 Vagas</a>
+        </div>
+
+        <div class="announcement-banner">
+            🚨 IMPORTANTE: Nova política de segurança implementada - Leia o comunicado abaixo
+        </div>
+
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="🔍 Pesquisar informativos..." id="searchInput">
+        </div>
+
+        <div class="filters">
+            <h3>📂 Filtrar por categoria:</h3>
+            <div class="filter-tags">
+                <div class="filter-tag active" data-category="todos">Todos</div>
+                <div class="filter-tag" data-category="comunicados">Comunicados</div>
+                <div class="filter-tag" data-category="seguranca">Segurança</div>
+                <div class="filter-tag" data-category="rh">Recursos Humanos</div>
+                <div class="filter-tag" data-category="tecnologia">Tecnologia</div>
+                <div class="filter-tag" data-category="treinamentos">Treinamentos</div>
+                <div class="filter-tag" data-category="eventos">Eventos</div>
+            </div>
+        </div>
+
+        <div class="blog-grid" id="blogGrid">
+            <article class="blog-card" data-category="seguranca">
+                <div class="category">🔒 Segurança</div>
+                <h3>Nova Política de Segurança da Informação</h3>
+                <div class="date">📅 05 de Agosto, 2025</div>
+                <p>A Leal Cobranças implementou uma nova política de segurança para proteger melhor os dados dos nossos clientes. Conheça as principais mudanças e como elas afetam seu dia a dia...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="rh">
+                <div class="category">👥 Recursos Humanos</div>
+                <h3>Programa de Benefícios 2025</h3>
+                <div class="date">📅 03 de Agosto, 2025</div>
+                <p>Confira as novidades do nosso programa de benefícios para 2025, incluindo plano de saúde ampliado, vale-alimentação reajustado e novos parceiros...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="tecnologia">
+                <div class="category">💻 Tecnologia</div>
+                <h3>Novo Sistema de Chamados Disponível</h3>
+                <div class="date">📅 01 de Agosto, 2025</div>
+                <p>O novo sistema de chamados já está disponível para todos os colaboradores. Interface mais intuitiva, acompanhamento em tempo real e integração com WhatsApp...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="comunicados">
+                <div class="category">📢 Comunicados</div>
+                <h3>Reunião Geral - Resultados do 2º Trimestre</h3>
+                <div class="date">📅 30 de Julho, 2025</div>
+                <p>Convocação para reunião geral amanhã às 14h no auditório principal. Apresentaremos os resultados do segundo trimestre e metas para o próximo período...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="treinamentos">
+                <div class="category">🎓 Treinamentos</div>
+                <h3>Curso de Atendimento ao Cliente - Inscrições Abertas</h3>
+                <div class="date">📅 28 de Julho, 2025</div>
+                <p>Estão abertas as inscrições para o curso de excelência em atendimento ao cliente. Duração de 20 horas, certificado e coffee break inclusos...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="eventos">
+                <div class="category">🎉 Eventos</div>
+                <h3>Festa Junina da Empresa - Save the Date</h3>
+                <div class="date">📅 25 de Julho, 2025</div>
+                <p>Nossa tradicional festa junina acontecerá no dia 15 de agosto! Haverá quadrilha, comidas típicas, concursos e muitas surpresas para toda a família...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="tecnologia">
+                <div class="category">💻 Tecnologia</div>
+                <h3>Atualização do Sistema de Cobrança</h3>
+                <div class="date">📅 23 de Julho, 2025</div>
+                <p>O sistema principal de cobrança receberá uma importante atualização no próximo fim de semana. Conheça as melhorias e prepare-se para as mudanças...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="rh">
+                <div class="category">👥 Recursos Humanos</div>
+                <h3>Programa de Indicação de Talentos</h3>
+                <div class="date">📅 20 de Julho, 2025</div>
+                <p>Indique profissionais qualificados e ganhe bonificação! Nosso programa de indicação oferece prêmios de até R$ 2.000 por contratação efetivada...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+
+            <article class="blog-card" data-category="comunicados">
+                <div class="category">📢 Comunicados</div>
+                <h3>Horário de Funcionamento - Recesso Escolar</h3>
+                <div class="date">📅 18 de Julho, 2025</div>
+                <p>Durante o período de recesso escolar, o horário de funcionamento será das 8h às 17h. Confira as mudanças nos setores e organize sua agenda...</p>
+                <a href="#" class="read-more">Ler mais</a>
+            </article>
+        </div>
+
+        <div class="pagination">
+            <button class="page-btn">← Anterior</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn">Próxima →</button>
+        </div>
+    </div>
+
+    <script>
+        // Funcionalidade de filtros
+        const filterTags = document.querySelectorAll('.filter-tag');
+        const blogCards = document.querySelectorAll('.blog-card');
+        const searchInput = document.getElementById('searchInput');
+
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                // Remove active de todos os filtros
+                filterTags.forEach(t => t.classList.remove('active'));
+                // Adiciona active ao clicado
+                tag.classList.add('active');
+
+                const category = tag.dataset.category;
+                
+                blogCards.forEach(card => {
+                    if (category === 'todos' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Funcionalidade de busca
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            blogCards.forEach(card => {
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const content = card.querySelector('p').textContent.toLowerCase();
+                const category = card.querySelector('.category').textContent.toLowerCase();
+                
+                if (title.includes(searchTerm) || content.includes(searchTerm) || category.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+
+        // Animação de entrada dos cards
+        window.addEventListener('load', () => {
+            blogCards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+
+        // Estilo inicial dos cards
+        blogCards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px)';
+            card.style.transition = 'all 0.5s ease';
+        });
+
+        // Funcionalidade dos botões de navegação
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Remove active de todos
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                // Adiciona active ao clicado
+                btn.classList.add('active');
+            });
+        });
+
+        // Funcionalidade de paginação
+        document.querySelectorAll('.page-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                if (!btn.textContent.includes('←') && !btn.textContent.includes('→')) {
+                    document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

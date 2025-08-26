@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Gestão de Clientes, Contratos e Vendedores</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    table, th, td { border: 1px solid black; border-collapse: collapse; padding: 8px; }
+    h2 { margin-top: 40px; }
+    input { margin: 5px; }
+  </style>
+</head>
+<body>
+
+  <h1>Gestão de Dados</h1>
+
+  <!-- CLIENTES -->
+  <h2>Clientes</h2>
+  <form id="formCliente">
+    <input type="text" id="clienteNome" placeholder="Nome" required>
+    <input type="text" id="clienteCpf" placeholder="CPF" required>
+    <button type="submit">Adicionar Cliente</button>
+  </form>
+  <table id="tabelaClientes">
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>CPF</th><th>Ações</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- CONTRATOS -->
+  <h2>Contratos</h2>
+  <form id="formContrato">
+    <input type="text" id="contratoDescricao" placeholder="Descrição" required>
+    <input type="number" id="contratoValor" placeholder="Valor" required>
+    <button type="submit">Adicionar Contrato</button>
+  </form>
+  <table id="tabelaContratos">
+    <thead>
+      <tr><th>ID</th><th>Descrição</th><th>Valor</th><th>Ações</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- VENDEDORES -->
+  <h2>Vendedores</h2>
+  <form id="formVendedor">
+    <input type="text" id="vendedorNome" placeholder="Nome" required>
+    <input type="text" id="vendedorSetor" placeholder="Setor" required>
+    <button type="submit">Adicionar Vendedor</button>
+  </form>
+  <table id="tabelaVendedores">
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>Setor</th><th>Ações</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const apiBase = "http://localhost:8080";
+
+    // CLIENTES
+    async function carregarClientes() {
+      const res = await fetch(`${apiBase}/clientes`);
+      const data = await res.json();
+      const tbody = document.querySelector("#tabelaClientes tbody");
+      tbody.innerHTML = "";
+      data.forEach(c => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${c.id}</td>
+            <td>${c.nome}</td>
+            <td>${c.cpf}</td>
+            <td>
+              <button onclick="deletarCliente(${c.id})">Excluir</button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    async function criarCliente(cliente) {
+      await fetch(`${apiBase}/clientes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(cliente)
+      });
+      carregarClientes();
+    }
+
+    async function deletarCliente(id) {
+      await fetch(`${apiBase}/clientes/${id}`, { method: "DELETE" });
+      carregarClientes();
+    }
+
+    // CONTRATOS
+    async function carregarContratos() {
+      const res = await fetch(`${apiBase}/contratos`);
+      const data = await res.json();
+      const tbody = document.querySelector("#tabelaContratos tbody");
+      tbody.innerHTML = "";
+      data.forEach(c => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${c.id}</td>
+            <td>${c.descricao}</td>
+            <td>${c.valor}</td>
+            <td>
+              <button onclick="deletarContrato(${c.id})">Excluir</button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    async function criarContrato(contrato) {
+      await fetch(`${apiBase}/contratos`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contrato)
+      });
+      carregarContratos();
+    }
+
+    async function deletarContrato(id) {
+      await fetch(`${apiBase}/contratos/${id}`, { method: "DELETE" });
+      carregarContratos();
+    }
+
+    // VENDEDORES
+    async function carregarVendedores() {
+      const res = await fetch(`${apiBase}/vendedores`);
+      const data = await res.json();
+      const tbody = document.querySelector("#tabelaVendedores tbody");
+      tbody.innerHTML = "";
+      data.forEach(v => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${v.id}</td>
+            <td>${v.nome}</td>
+            <td>${v.setor}</td>
+            <td>
+              <button onclick="deletarVendedor(${v.id})">Excluir</button>
+            </td>
+          </tr>`;
+      });
+    }
+
+    async function criarVendedor(vendedor) {
+      await fetch(`${apiBase}/vendedores`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(vendedor)
+      });
+      carregarVendedores();
+    }
+
+    async function deletarVendedor(id) {
+      await fetch(`${apiBase}/vendedores/${id}`, { method: "DELETE" });
+      carregarVendedores();
+    }
+
+    // Eventos de formulário
+    document.getElementById("formCliente").addEventListener("submit", e => {
+      e.preventDefault();
+      const nome = document.getElementById("clienteNome").value;
+      const cpf = document.getElementById("clienteCpf").value;
+      criarCliente({ nome, cpf });
+      e.target.reset();
+    });
+
+    document.getElementById("formContrato").addEventListener("submit", e => {
+      e.preventDefault();
+      const descricao = document.getElementById("contratoDescricao").value;
+      const valor = parseFloat(document.getElementById("contratoValor").value);
+      criarContrato({ descricao, valor });
+      e.target.reset();
+    });
+
+    document.getElementById("formVendedor").addEventListener("submit", e => {
+      e.preventDefault();
+      const nome = document.getElementById("vendedorNome").value;
+      const setor = document.getElementById("vendedorSetor").value;
+      criarVendedor({ nome, setor });
+      e.target.reset();
+    });
+
+    // Carregar dados ao iniciar
+    document.addEventListener("DOMContentLoaded", () => {
+      carregarClientes();
+      carregarContratos();
+      carregarVendedores();
+    });
+  </script>
+</body>
+</html>

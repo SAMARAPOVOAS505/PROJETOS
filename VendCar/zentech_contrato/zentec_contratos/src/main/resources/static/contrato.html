@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Contratos - ZenTech Concessionária</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #1a1a1a;
+            --secondary-dark: #2d2d2d;
+            --accent-dark: #3a3a3a;
+            --text-light: #e0e0e0;
+            --text-secondary: #b0b0b0;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --primary-blue: #3b82f6;
+            --border-color: #404040;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--secondary-dark);
+            padding: 1rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            color: var(--primary-blue);
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2563eb;
+            transform: translateY(-1px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--accent-dark);
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .table-container {
+            background: var(--secondary-dark);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th {
+            background: var(--accent-dark);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .table tbody tr:hover {
+            background: var(--accent-dark);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: var(--secondary-dark);
+            margin: 2% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .close {
+            color: var(--text-secondary);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--text-light);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-label {
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .form-input {
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--accent-dark);
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-active {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .currency {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-2 {
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-container {
+                max-width: none;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+                padding: 1rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚗 Sistema de Contratos - ZenTech Concessionária</h1>
+    </div>
+
+    <div class="container">
+        <div class="toolbar">
+            <div class="search-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Buscar por cliente, vendedor ou modelo...">
+                <button class="btn btn-primary" onclick="searchContratos()">🔍 Buscar</button>
+            </div>
+            <button class="btn btn-success" onclick="openModal()">➕ Novo Contrato</button>
+        </div>
+
+        <div class="table-container">
+            <div class="loading" id="loading">Carregando contratos...</div>
+            <table class="table" id="contractsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Cliente</th>
+                        <th>Vendedor</th>
+                        <th>Modelo</th>
+                        <th>Valor Venda</th>
+                        <th>Data Venda</th>
+                        <th>Comissão</th>
+                        <th>Status</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="contractsBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal para Criar/Editar Contrato -->
+    <div id="contractModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Novo Contrato</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <form id="contractForm">
+                <input type="hidden" id="contractId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="nomeCliente">Nome do Cliente</label>
+                        <input type="text" class="form-input" id="nomeCliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="cpfCliente">CPF do Cliente</label>
+                        <input type="text" class="form-input" id="cpfCliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="dataNascimentoCliente">Data de Nascimento</label>
+                        <input type="date" class="form-input" id="dataNascimentoCliente" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="cep">CEP</label>
+                        <input type="text" class="form-input" id="cep" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="nomeVendedor">Nome do Vendedor</label>
+                        <input type="text" class="form-input" id="nomeVendedor" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="modeloCarro">Modelo do Carro</label>
+                        <input type="text" class="form-input" id="modeloCarro" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="valorVenda">Valor da Venda</label>
+                        <input type="number" class="form-input" id="valorVenda" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="dataVenda">Data da Venda</label>
+                        <input type="date" class="form-input" id="dataVenda" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="dataEnvioAdm">Data Envio ADM</label>
+                        <input type="date" class="form-input" id="dataEnvioAdm">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="comissaoVendedor">Comissão do Vendedor</label>
+                        <input type="number" class="form-input" id="comissaoVendedor" step="0.01" required>
+                    </div>
+                </div>
+                <div class="mt-2 text-center">
+                    <button type="button" class="btn btn-primary" onclick="saveContract()">💾 Salvar</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">❌ Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:8080/contratos';
+        let editingContractId = null;
+
+        // Carrega contratos ao iniciar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadContracts();
+        });
+
+        // Função para carregar contratos
+        async function loadContracts() {
+            const loading = document.getElementById('loading');
+            const tableBody = document.getElementById('contractsBody');
+            
+            loading.style.display = 'block';
+            tableBody.innerHTML = '';
+
+            try {
+                const response = await fetch(API_BASE);
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar contratos');
+                }
+                
+                const contracts = await response.json();
+                displayContracts(contracts);
+            } catch (error) {
+                console.error('Erro:', error);
+                tableBody.innerHTML = '<tr><td colspan="9" class="text-center">Erro ao carregar contratos. Verifique se o backend está rodando.</td></tr>';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        // Função para exibir contratos na tabela
+        function displayContracts(contracts) {
+            const tableBody = document.getElementById('contractsBody');
+            
+            if (contracts.length === 0) {
+                tableBody.innerHTML = '<tr><td colspan="9" class="text-center">Nenhum contrato encontrado</td></tr>';
+                return;
+            }
+
+            tableBody.innerHTML = contracts.map(contract => `
+                <tr>
+                    <td>${contract.id}</td>
+                    <td>${contract.nomeCliente}</td>
+                    <td>${contract.nomeVendedor}</td>
+                    <td>${contract.modeloCarro}</td>
+                    <td class="currency">R$ ${formatCurrency(contract.valorVenda)}</td>
+                    <td>${formatDate(contract.dataVenda)}</td>
+                    <td class="currency">R$ ${formatCurrency(contract.comissaoVendedor)}</td>
+                    <td>
+                        <span class="status-badge ${contract.dataEnvioAdm ? 'status-active' : 'status-pending'}">
+                            ${contract.dataEnvioAdm ? 'Enviado' : 'Pendente'}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <button class="btn btn-warning btn-small" onclick="editContract(${contract.id})">✏️</button>
+                        <button class="btn btn-danger btn-small" onclick="deleteContract(${contract.id})">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Função para formatar moeda
+        function formatCurrency(value) {
+            return new Intl.NumberFormat('pt-BR', { 
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2 
+            }).format(value || 0);
+        }
+
+        // Função para formatar data
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            return new Date(dateString + 'T00:00:00').toLocaleDateString('pt-BR');
+        }
+
+        // Função para abrir modal
+        function openModal(contract = null) {
+            const modal = document.getElementById('contractModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const form = document.getElementById('contractForm');
+            
+            if (contract) {
+                modalTitle.textContent = 'Editar Contrato';
+                fillForm(contract);
+                editingContractId = contract.id;
+            } else {
+                modalTitle.textContent = 'Novo Contrato';
+                form.reset();
+                editingContractId = null;
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        // Função para fechar modal
+        function closeModal() {
+            const modal = document.getElementById('contractModal');
+            modal.style.display = 'none';
+            editingContractId = null;
+        }
+
+        // Função para preencher formulário
+        function fillForm(contract) {
+            document.getElementById('contractId').value = contract.id;
+            document.getElementById('nomeCliente').value = contract.nomeCliente || '';
+            document.getElementById('cpfCliente').value = contract.cpfCliente || '';
+            document.getElementById('dataNascimentoCliente').value = contract.dataNascimentoCliente || '';
+            document.getElementById('cep').value = contract.cep || '';
+            document.getElementById('nomeVendedor').value = contract.nomeVendedor || '';
+            document.getElementById('modeloCarro').value = contract.modeloCarro || '';
+            document.getElementById('valorVenda').value = contract.valorVenda || '';
+            document.getElementById('dataVenda').value = contract.dataVenda || '';
+            document.getElementById('dataEnvioAdm').value = contract.dataEnvioAdm || '';
+            document.getElementById('comissaoVendedor').value = contract.comissaoVendedor || '';
+        }
+
+        // Função para salvar contrato
+        async function saveContract() {
+            const formData = {
+                nomeCliente: document.getElementById('nomeCliente').value,
+                cpfCliente: document.getElementById('cpfCliente').value,
+                dataNascimentoCliente: document.getElementById('dataNascimentoCliente').value,
+                cep: document.getElementById('cep').value,
+                nomeVendedor: document.getElementById('nomeVendedor').value,
+                modeloCarro: document.getElementById('modeloCarro').value,
+                valorVenda: parseFloat(document.getElementById('valorVenda').value),
+                dataVenda: document.getElementById('dataVenda').value,
+                dataEnvioAdm: document.getElementById('dataEnvioAdm').value || null,
+                comissaoVendedor: parseFloat(document.getElementById('comissaoVendedor').value)
+            };
+
+            try {
+                let response;
+                if (editingContractId) {
+                    response = await fetch(`${API_BASE}/${editingContractId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                } else {
+                    response = await fetch(API_BASE, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                }
+
+                if (!response.ok) {
+                    throw new Error('Erro ao salvar contrato');
+                }
+
+                closeModal();
+                loadContracts();
+                alert('Contrato salvo com sucesso!');
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao salvar contrato. Verifique os dados e tente novamente.');
+            }
+        }
+
+        // Função para editar contrato
+        async function editContract(id) {
+            try {
+                const response = await fetch(`${API_BASE}/${id}`);
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar contrato');
+                }
+                
+                const contract = await response.json();
+                openModal(contract);
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao carregar dados do contrato.');
+            }
+        }
+
+        // Função para deletar contrato
+        async function deleteContract(id) {
+            if (!confirm('Tem certeza que deseja excluir este contrato?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao deletar contrato');
+                }
+
+                loadContracts();
+                alert('Contrato excluído com sucesso!');
+            } catch (error) {
+                console.error('Erro:', error);
+                alert('Erro ao excluir contrato.');
+            }
+        }
+
+        // Função para buscar contratos
+        function searchContratos() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#contractsBody tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        // Fechar modal clicando fora dele
+        window.onclick = function(event) {
+            const modal = document.getElementById('contractModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Busca em tempo real
+        document.getElementById('searchInput').addEventListener('input', searchContratos);
+    </script>
+</body>
+</html>

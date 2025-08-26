@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoMaster - Sistema de Vendas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#1e3a8a',
+                        accent: '#3b82f6',
+                        dark: '#1f2937',
+                        light: '#f3f4f6'
+                    }
+                }
+            }
+        } 
+    </script>
+</head>
+
+<body class="bg-gray-100 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div class="sidebar bg-white w-64 border-r border-gray-200 flex-shrink-0 absolute md:relative z-10">
+            <div class="p-4 border-b border-gray-200">
+                <h1 class="text-2xl font-bold text-primary">
+                    <i class="fas fa-car mr-2"></i> Equipe Nabas
+                </h1>
+                <p class="text-sm text-gray-500">Sistema de Vendas</p>
+            </div>
+            <nav class="p-4">
+                <ul>
+                    <li class="mb-2">
+                        <a href="#dashboard" onclick="showDashboard()" class="flex items-center p-2 text-primary bg-blue-50 rounded-lg nav-link" data-section="dashboard">
+                            <i class="fas fa-chart-line mr-3"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#clientes" onclick="showClientes()" class="flex items-center p-2 text-gray-700 hover:bg-blue-50 rounded-lg nav-link" data-section="clientes">
+                            <i class="fas fa-users mr-3"></i> Clientes
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#vendedores" onclick="showVendedores()" class="flex items-center p-2 text-gray-700 hover:bg-blue-50 rounded-lg nav-link" data-section="vendedores">
+                            <i class="fas fa-user-tie mr-3"></i> Vendedores
+                        </a>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#contratos" onclick="showContratos()" class="flex items-center p-2 text-gray-700 hover:bg-blue-50 rounded-lg nav-link" data-section="contratos">
+                            <i class="fas fa-file-invoice-dollar mr-3"></i> Contratos
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm z-10">
+                <div class="flex items-center justify-between p-4">
+                    <button class="md:hidden text-gray-600" id="sidebarToggle">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <input type="text" placeholder="Pesquisar..." id="globalSearch"
+                                class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="relative">
+                                <i class="fas fa-bell text-xl text-gray-600"></i>
+                                <span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-4 w-4 flex items-center justify-center">3</span>
+                            </div>
+                            <div class="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-white">
+                                <span>EN</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="flex-1 overflow-y-auto p-6 bg-gray-50">
+                <!-- Dashboard Section -->
+                <div id="dashboard-section" class="section">
+                    <div class="mb-6 flex justify-between items-center">
+                        <h2 class="text-2xl font-bold text-gray-800">Dashboard - Controle de Vendas</h2>
+                        <button id="newSaleBtn" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg flex items-center">
+                            <i class="fas fa-plus mr-2"></i> Nova Venda
+                        </button>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-500">Total de Vendas</p>
+                                    <h3 class="text-2xl font-bold" id="totalVendas">R$ 0,00</h3>
+                                </div>
+                                <div class="bg-blue-100 p-3 rounded-full">
+                                    <i class="fas fa-dollar-sign text-blue-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-green-500 text-sm mt-2"><i class="fas fa-arrow-up mr-1"></i> Atualizado</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-500">Comissão Total</p>
+                                    <h3 class="text-2xl font-bold" id="totalComissao">R$ 0,00</h3>
+                                </div>
+                                <div class="bg-green-100 p-3 rounded-full">
+                                    <i class="fas fa-hand-holding-usd text-green-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-green-500 text-sm mt-2"><i class="fas fa-arrow-up mr-1"></i> Atualizado</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-500">Contratos</p>
+                                    <h3 class="text-2xl font-bold" id="totalContratos">0</h3>
+                                </div>
+                                <div class="bg-purple-100 p-3 rounded-full">
+                                    <i class="fas fa-file-contract text-purple-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-blue-500 text-sm mt-2"><i class="fas fa-info-circle mr-1"></i> Ativos</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <p class="text-gray-500">Vendedores</p>
+                                    <h3 class="text-2xl font-bold" id="totalVendedores">0</h3>
+                                </div>
+                                <div class="bg-orange-100 p-3 rounded-full">
+                                    <i class="fas fa-users text-orange-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <p class="text-blue-500 text-sm mt-2"><i class="fas fa-info-circle mr-1"></i> Cadastrados</p>
+                        </div>
+                    </div>
+
+                    <!-- Sales Table -->
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="p-4 border-b flex justify-between items-center">
+                            <h3 class="font-semibold text-lg">Histórico de Contratos</h3>
+                            <div class="flex space-x-2">
+                                <select class="border rounded px-3 py-1 text-sm" id="vendedorFilter">
+                                    <option value="">Todos os vendedores</option>
+                                </select>
+                                <button onclick="loadContratos()" class="bg-blue-500 text-white px-3 py-1 rounded text-sm">
+                                    <i class="fas fa-sync-alt mr-1"></i> Atualizar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cliente</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CPF</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Veículo</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data Venda</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendedor</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Comissão</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200" id="salesTableBody">
+                                    <!-- Data will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Clientes Section -->
+                <div id="clientes-section" class="section hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <h2 class="text-2xl font-bold text-gray-800">Gestão de Clientes</h2>
+                        <button onclick="openClienteModal()" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg flex items-center">
+                            <i class="fas fa-user-plus mr-2"></i> Novo Cliente
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CPF</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data Cadastro</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200" id="clientesTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vendedores Section -->
+                <div id="vendedores-section" class="section hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <h2 class="text-2xl font-bold text-gray-800">Gestão de Vendedores</h2>
+                        <button onclick="openVendedorModal()" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg flex items-center">
+                            <i class="fas fa-user-plus mr-2"></i> Novo Vendedor
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">CPF</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data Cadastro</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Contratos</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200" id="vendedoresTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contratos Section -->
+                <div id="contratos-section" class="section hidden">
+                    <div class="mb-6 flex justify-between items-center">
+                        <h2 class="text-2xl font-bold text-gray-800">Gestão de Contratos</h2>
+                        <button onclick="openContratoModal()" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg flex items-center">
+                            <i class="fas fa-file-plus mr-2"></i> Novo Contrato
+                        </button>
+                    </div>
+                    <div class="bg-white rounded-lg shadow overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cliente</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Vendedor</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Modelo</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Valor</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data Venda</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200" id="contratosTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Cliente -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="clienteModal">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl">
+            <div class="p-6 border-b">
+                <h3 class="text-xl font-semibold" id="clienteModalTitle">Novo Cliente</h3>
+            </div>
+            <form id="clienteForm" class="p-6">
+                <input type="hidden" id="clienteId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                        <input type="text" name="nome" id="clienteNome" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">CPF</label>
+                        <input type="text" name="cpf" id="clienteCpf" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" name="email" id="clienteEmail" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Data de Cadastro</label>
+                        <input type="date" name="dataCadastro" id="clienteDataCadastro" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" class="px-4 py-2 border rounded-lg text-gray-700 hover:bg-gray-100" onclick="closeClienteModal()">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Vendedor -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="vendedorModal">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl">
+            <div class="p-6 border-b">
+                <h3 class="text-xl font-semibold" id="vendedorModalTitle">Novo Vendedor</h3>
+            </div>
+            <form id="vendedorForm" class="p-6">
+                <input type="hidden" id="vendedorId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Nome Completo</label>
+                        <input type="text" name="nome" id="vendedorNome" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">CPF</label>
+                        <input type="text" name="cpf" id="vendedorCpf" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" name="email" id="vendedorEmail" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Data de Cadastro</label>
+                        <input type="date" name="dataCadastro" id="vendedorDataCadastro" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" class="px-4 py-2 border rounded-lg text-gray-700 hover:bg-gray-100" onclick="closeVendedorModal()">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Contrato -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden" id="contratoModal">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-screen overflow-y-auto">
+            <div class="p-6 border-b">
+                <h3 class="text-xl font-semibold" id="contratoModalTitle">Novo Contrato</h3>
+            </div>
+            <form id="contratoForm" class="p-6">
+                <input type="hidden" id="contratoId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Dados do Cliente -->
+                    <div class="space-y-4">
+                        <h4 class="font-medium text-lg">Dados do Cliente</h4>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Nome do Cliente</label>
+                            <input type="text" name="nomeCliente" id="contratoNomeCliente" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">CPF do Cliente</label>
+                            <input type="text" name="cpfCliente" id="contratoCpfCliente" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Data de Nascimento</label>
+                            <input type="date" name="dataNascimentoCliente" id="contratoDataNascimento" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">CEP</label>
+                            <input type="text" name="cep" id="contratoCep" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                    </div>
+
+                    <!-- Dados da Venda -->
+                    <div class="space-y-4">
+                        <h4 class="font-medium text-lg">Dados da Venda</h4>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Vendedor</label>
+                            <select name="vendedorId" id="contratoVendedorId" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                                <option value="">Selecione um vendedor</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Modelo do Veículo</label>
+                            <input type="text" name="modeloCarro" id="contratoModeloCarro" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Valor da Venda (R$)</label>
+                            <input type="number" step="0.01" name="valorVenda" id="contratoValorVenda" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Data da Venda</label>
+                            <input type="date" name="dataVenda" id="contratoDataVenda" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Data Envio ADM</label>
+                            <input type="date" name="dataEnvioAdm" id="contratoDataEnvioAdm" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Comissão do Vendedor (R$)</label>
+                            <input type="number" step="0.01" name="comissaoVendedor" id="contratoComissaoVendedor" class="w-full border rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" class="px-4 py-2 border rounded-lg text-gray-700 hover:bg-gray-100" onclick="closeContratoModal()">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-secondary">Salvar Contrato</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Configuração da API
+        const API_BASE = 'http://localhost:8080';
+        
+        // Estado da aplicação
+        let currentSection = 'dashboard';
+        let editingItem = null;
+        
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setupEventListeners();
+        });
+
+        async function initializeApp() {
+            await Promise.all([
+                loadDashboardData(),
+                loadVendedores(),
+                loadClientes(),
+                loadContratos()
+            ]);
+            updateDashboardStats();
+        }
+
+        function setupEventListeners() {
+            // Forms
+            document.getElementById('clienteForm').addEventListener('submit', handleClienteSubmit);
+            document.getElementById('vendedorForm').addEventListener('submit', handleVendedorSubmit);
+            document.getElementById('contratoForm').addEventListener('submit', handleContratoSubmit);
+            document.getElementById('newSaleBtn').addEventListener('click', () => openContratoModal());
+
+            // Search
+            document.getElementById('globalSearch').addEventListener('input', handleGlobalSearch);
+            document.getElementById('vendedorFilter').addEventListener('change', handleVendedorFilter);
+
+            // Navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const section = link.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+        }
+
+        // API Functions
+        async function apiRequest(endpoint, options = {}) {
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...options.headers
+                    },
+                    ...options
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                // Se for DELETE, não há conteúdo para retornar
+                if (response.status === 204) {
+                    return null;
+                }
+                
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                showNotification(`Erro na API: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        // Navigation Functions
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(`${section}-section`).classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('text-primary', 'bg-blue-50');
+                link.classList.add('text-gray-700');
+            });
+            
+            document.querySelector(`[data-section="${section}"]`).classList.remove('text-gray-700');
+            document.querySelector(`[data-section="${section}"]`).classList.add('text-primary', 'bg-blue-50');
+            
+            currentSection = section;
+        }
+
+        function showDashboard() { showSection('dashboard'); }
+        function showClientes() { showSection('clientes'); }
+        function showVendedores() { showSection('vendedores'); }
+        function showContratos() { showSection('contratos'); }
+
+        // Dashboard Functions
+        async function loadDashboardData() {
+            await loadContratos();
+        }
+
+        function updateDashboardStats() {
+            // Esta função será chamada após carregar os dados
+            // Os valores serão calculados baseados nos dados reais
+        }
+
+        // Cliente Functions
+        async function loadClientes() {
+            try {
+                const clientes = await apiRequest('/clientes');
+                displayClientes(clientes || []);
+            } catch (error) {
+                console.error('Erro ao carregar clientes:', error);
+            }
+        }
+
+        function displayClientes(clientes) {
+            const tbody = document.getElementById('clientesTableBody');
+            tbody.innerHTML = '';
+            
+            clientes.forEach(cliente => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${cliente.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${cliente.nome}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${cliente.cpf}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${cliente.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatDate(cliente.dataCadastro)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editCliente(${cliente.id})" class="text-indigo-600 hover:text-indigo-900 mr-2">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteCliente(${cliente.id})" class="text-red-600 hover:text-red-900">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function openClienteModal(cliente = null) {
+            const modal = document.getElementById('clienteModal');
+            const title = document.getElementById('clienteModalTitle');
+            const form = document.getElementById('clienteForm');
+            
+            if (cliente) {
+                title.textContent = 'Editar Cliente';
+                document.getElementById('clienteId').value = cliente.id;
+                document.getElementById('clienteNome').value = cliente.nome;
+                document.getElementById('clienteCpf').value = cliente.cpf;
+                document.getElementById('clienteEmail').value = cliente.email;
+                document.getElementById('clienteDataCadastro').value = cliente.dataCadastro;
+                editingItem = cliente;
+            } else {
+                title.textContent = 'Novo Cliente';
+                form.reset();
+                document.getElementById('clienteDataCadastro').value = new Date().toISOString().split('T')[0];
+                editingItem = null;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeClienteModal() {
+            document.getElementById('clienteModal').classList.add('hidden');
+            editingItem = null;
+        }
+
+        async function handleClienteSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const cliente = {
+                nome: formData.get('nome'),
+                cpf: formData.get('cpf'),
+                email: formData.get('email'),
+                dataCadastro: formData.get('dataCadastro')
+            };
+            
+            try {
+                if (editingItem) {
+                    await apiRequest(`/clientes/${editingItem.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(cliente)
+                    });
+                    showNotification('Cliente atualizado com sucesso!', 'success');
+                } else {
+                    await apiRequest('/clientes', {
+                        method: 'POST',
+                        body: JSON.stringify(cliente)
+                    });
+                    showNotification('Cliente criado com sucesso!', 'success');
+                }
+                
+                closeClienteModal();
+                await loadClientes();
+            } catch (error) {
+                console.error('Erro ao salvar cliente:', error);
+            }
+        }
+
+        async function editCliente(id) {
+            try {
+                const cliente = await apiRequest(`/clientes/${id}`);
+                openClienteModal(cliente);
+            } catch (error) {
+                console.error('Erro ao carregar cliente:', error);
+            }
+        }
+
+        async function deleteCliente(id) {
+            if (!confirm('Tem certeza que deseja excluir este cliente?')) return;
+            
+            try {
+                await apiRequest(`/clientes/${id}`, { method: 'DELETE' });
+                showNotification('Cliente excluído com sucesso!', 'success');
+                await loadClientes();
+            } catch (error) {
+                console.error('Erro ao deletar cliente:', error);
+            }
+        }
+
+        // Vendedor Functions
+        async function loadVendedores() {
+            try {
+                const vendedores = await apiRequest('/vendedores');
+                displayVendedores(vendedores || []);
+                populateVendedorSelect(vendedores || []);
+            } catch (error) {
+                console.error('Erro ao carregar vendedores:', error);
+            }
+        }
+
+        function displayVendedores(vendedores) {
+            const tbody = document.getElementById('vendedoresTableBody');
+            tbody.innerHTML = '';
+            
+            vendedores.forEach(vendedor => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${vendedor.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${vendedor.nome}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${vendedor.cpf}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${vendedor.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatDate(vendedor.dataCadastro)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${vendedor.contratos ? vendedor.contratos.length : 0}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editVendedor(${vendedor.id})" class="text-indigo-600 hover:text-indigo-900 mr-2">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteVendedor(${vendedor.id})" class="text-red-600 hover:text-red-900">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            // Update dashboard stats
+            document.getElementById('totalVendedores').textContent = vendedores.length;
+        }
+
+        function populateVendedorSelect(vendedores) {
+            const selects = [
+                document.getElementById('contratoVendedorId'),
+                document.getElementById('vendedorFilter')
+            ];
+            
+            selects.forEach(select => {
+                if (select.id === 'vendedorFilter') {
+                    select.innerHTML = '<option value="">Todos os vendedores</option>';
+                } else {
+                    select.innerHTML = '<option value="">Selecione um vendedor</option>';
+                }
+                
+                vendedores.forEach(vendedor => {
+                    const option = document.createElement('option');
+                    option.value = vendedor.id;
+                    option.textContent = vendedor.nome;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        function openVendedorModal(vendedor = null) {
+            const modal = document.getElementById('vendedorModal');
+            const title = document.getElementById('vendedorModalTitle');
+            const form = document.getElementById('vendedorForm');
+            
+            if (vendedor) {
+                title.textContent = 'Editar Vendedor';
+                document.getElementById('vendedorId').value = vendedor.id;
+                document.getElementById('vendedorNome').value = vendedor.nome;
+                document.getElementById('vendedorCpf').value = vendedor.cpf;
+                document.getElementById('vendedorEmail').value = vendedor.email;
+                document.getElementById('vendedorDataCadastro').value = vendedor.dataCadastro;
+                editingItem = vendedor;
+            } else {
+                title.textContent = 'Novo Vendedor';
+                form.reset();
+                document.getElementById('vendedorDataCadastro').value = new Date().toISOString().split('T')[0];
+                editingItem = null;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeVendedorModal() {
+            document.getElementById('vendedorModal').classList.add('hidden');
+            editingItem = null;
+        }
+
+        async function handleVendedorSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const vendedor = {
+                nome: formData.get('nome'),
+                cpf: formData.get('cpf'),
+                email: formData.get('email'),
+                dataCadastro: formData.get('dataCadastro')
+            };
+            
+            try {
+                if (editingItem) {
+                    await apiRequest(`/vendedores/${editingItem.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(vendedor)
+                    });
+                    showNotification('Vendedor atualizado com sucesso!', 'success');
+                } else {
+                    await apiRequest('/vendedores', {
+                        method: 'POST',
+                        body: JSON.stringify(vendedor)
+                    });
+                    showNotification('Vendedor criado com sucesso!', 'success');
+                }
+                
+                closeVendedorModal();
+                await loadVendedores();
+            } catch (error) {
+                console.error('Erro ao salvar vendedor:', error);
+            }
+        }
+
+        async function editVendedor(id) {
+            try {
+                const vendedor = await apiRequest(`/vendedores/${id}`);
+                openVendedorModal(vendedor);
+            } catch (error) {
+                console.error('Erro ao carregar vendedor:', error);
+            }
+        }
+
+        async function deleteVendedor(id) {
+            if (!confirm('Tem certeza que deseja excluir este vendedor?')) return;
+            
+            try {
+                await apiRequest(`/vendedores/${id}`, { method: 'DELETE' });
+                showNotification('Vendedor excluído com sucesso!', 'success');
+                await loadVendedores();
+            } catch (error) {
+                console.error('Erro ao deletar vendedor:', error);
+                showNotification('Erro: Vendedor possui contratos e não pode ser excluído!', 'error');
+            }
+        }
+
+        // Contrato Functions
+        let allContratos = [];
+
+        async function loadContratos() {
+            try {
+                const contratos = await apiRequest('/contratos');
+                allContratos = contratos || [];
+                displayContratos(allContratos);
+                displayContratosInDashboard(allContratos);
+                updateStatsFromContratos(allContratos);
+            } catch (error) {
+                console.error('Erro ao carregar contratos:', error);
+            }
+        }
+
+        function displayContratos(contratos) {
+            const tbody = document.getElementById('contratosTableBody');
+            tbody.innerHTML = '';
+            
+            contratos.forEach(contrato => {
+                const row = document.createElement('tr');
+                const status = contrato.dataEnvioAdm ? 
+                    '<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Enviado</span>' :
+                    '<span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Pendente</span>';
+                
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${contrato.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contrato.nomeCliente}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contrato.nomeVendedor}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contrato.modeloCarro}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">R$ ${formatCurrency(contrato.valorVenda)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatDate(contrato.dataVenda)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">${status}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editContrato(${contrato.id})" class="text-indigo-600 hover:text-indigo-900 mr-2">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteContrato(${contrato.id})" class="text-red-600 hover:text-red-900">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function displayContratosInDashboard(contratos) {
+            const tbody = document.getElementById('salesTableBody');
+            tbody.innerHTML = '';
+            
+            contratos.slice(0, 10).forEach(contrato => { // Mostrar apenas os 10 primeiros
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${contrato.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contrato.nomeCliente}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contrato.cpfCliente}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contrato.modeloCarro}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${formatDate(contrato.dataVenda)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">R$ ${formatCurrency(contrato.valorVenda)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${contrato.nomeVendedor}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">R$ ${formatCurrency(contrato.comissaoVendedor)}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                        <button onclick="editContrato(${contrato.id})" class="text-indigo-600 hover:text-indigo-900 mr-2">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button onclick="deleteContrato(${contrato.id})" class="text-red-600 hover:text-red-900">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateStatsFromContratos(contratos) {
+            const totalVendas = contratos.reduce((sum, contrato) => sum + (contrato.valorVenda || 0), 0);
+            const totalComissao = contratos.reduce((sum, contrato) => sum + (contrato.comissaoVendedor || 0), 0);
+            
+            document.getElementById('totalVendas').textContent = `R$ ${formatCurrency(totalVendas)}`;
+            document.getElementById('totalComissao').textContent = `R$ ${formatCurrency(totalComissao)}`;
+            document.getElementById('totalContratos').textContent = contratos.length;
+        }
+
+        function openContratoModal(contrato = null) {
+            const modal = document.getElementById('contratoModal');
+            const title = document.getElementById('contratoModalTitle');
+            const form = document.getElementById('contratoForm');
+            
+            if (contrato) {
+                title.textContent = 'Editar Contrato';
+                document.getElementById('contratoId').value = contrato.id;
+                document.getElementById('contratoNomeCliente').value = contrato.nomeCliente || '';
+                document.getElementById('contratoCpfCliente').value = contrato.cpfCliente || '';
+                document.getElementById('contratoDataNascimento').value = contrato.dataNascimentoCliente || '';
+                document.getElementById('contratoCep').value = contrato.cep || '';
+                document.getElementById('contratoVendedorId').value = contrato.vendedor ? contrato.vendedor.id : '';
+                document.getElementById('contratoModeloCarro').value = contrato.modeloCarro || '';
+                document.getElementById('contratoValorVenda').value = contrato.valorVenda || '';
+                document.getElementById('contratoDataVenda').value = contrato.dataVenda || '';
+                document.getElementById('contratoDataEnvioAdm').value = contrato.dataEnvioAdm || '';
+                document.getElementById('contratoComissaoVendedor').value = contrato.comissaoVendedor || '';
+                editingItem = contrato;
+            } else {
+                title.textContent = 'Novo Contrato';
+                form.reset();
+                document.getElementById('contratoDataVenda').value = new Date().toISOString().split('T')[0];
+                editingItem = null;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeContratoModal() {
+            document.getElementById('contratoModal').classList.add('hidden');
+            editingItem = null;
+        }
+
+        async function handleContratoSubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const contrato = {
+                nomeCliente: formData.get('nomeCliente'),
+                cpfCliente: formData.get('cpfCliente'),
+                dataNascimentoCliente: formData.get('dataNascimentoCliente'),
+                cep: formData.get('cep'),
+                vendedorId: parseInt(formData.get('vendedorId')),
+                modeloCarro: formData.get('modeloCarro'),
+                valorVenda: parseFloat(formData.get('valorVenda')),
+                dataVenda: formData.get('dataVenda'),
+                dataEnvioAdm: formData.get('dataEnvioAdm') || null,
+                comissaoVendedor: parseFloat(formData.get('comissaoVendedor'))
+            };
+            
+            try {
+                if (editingItem) {
+                    await apiRequest(`/contratos/${editingItem.id}`, {
+                        method: 'PUT',
+                        body: JSON.stringify(contrato)
+                    });
+                    showNotification('Contrato atualizado com sucesso!', 'success');
+                } else {
+                    await apiRequest('/contratos', {
+                        method: 'POST',
+                        body: JSON.stringify(contrato)
+                    });
+                    showNotification('Contrato criado com sucesso!', 'success');
+                }
+                
+                closeContratoModal();
+                await loadContratos();
+            } catch (error) {
+                console.error('Erro ao salvar contrato:', error);
+            }
+        }
+
+        async function editContrato(id) {
+            try {
+                const contrato = await apiRequest(`/contratos/${id}`);
+                openContratoModal(contrato);
+            } catch (error) {
+                console.error('Erro ao carregar contrato:', error);
+            }
+        }
+
+        async function deleteContrato(id) {
+            if (!confirm('Tem certeza que deseja excluir este contrato?')) return;
+            
+            try {
+                await apiRequest(`/contratos/${id}`, { method: 'DELETE' });
+                showNotification('Contrato excluído com sucesso!', 'success');
+                await loadContratos();
+            } catch (error) {
+                console.error('Erro ao deletar contrato:', error);
+            }
+        }
+
+        // Utility Functions
+        function formatDate(dateString) {
+            if (!dateString) return '-';
+            return new Date(dateString + 'T00:00:00').toLocaleDateString('pt-BR');
+        }
+
+        function formatCurrency(value) {
+            if (!value) return '0,00';
+            return new Intl.NumberFormat('pt-BR', { 
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2 
+            }).format(value);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg ${
+                type === 'success' ? 'bg-green-500' : 
+                type === 'error' ? 'bg-red-500' : 'bg-blue-500'
+            } text-white`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // Search and Filter Functions
+        function handleGlobalSearch() {
+            const searchTerm = document.getElementById('globalSearch').value.toLowerCase();
+            
+            if (currentSection === 'dashboard' || currentSection === 'contratos') {
+                filterContratos(searchTerm);
+            } else if (currentSection === 'clientes') {
+                filterTable('clientesTableBody', searchTerm);
+            } else if (currentSection === 'vendedores') {
+                filterTable('vendedoresTableBody', searchTerm);
+            }
+        }
+
+        function filterContratos(searchTerm) {
+            const filteredContratos = allContratos.filter(contrato =>
+                contrato.nomeCliente?.toLowerCase().includes(searchTerm) ||
+                contrato.nomeVendedor?.toLowerCase().includes(searchTerm) ||
+                contrato.modeloCarro?.toLowerCase().includes(searchTerm) ||
+                contrato.cpfCliente?.toLowerCase().includes(searchTerm)
+            );
+            
+            if (currentSection === 'dashboard') {
+                displayContratosInDashboard(filteredContratos);
+            } else {
+                displayContratos(filteredContratos);
+            }
+        }
+
+        function filterTable(tableBodyId, searchTerm) {
+            const rows = document.querySelectorAll(`#${tableBodyId} tr`);
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(searchTerm) ? '' : 'none';
+            });
+        }
+
+        function handleVendedorFilter() {
+            const vendedorId = document.getElementById('vendedorFilter').value;
+            let filteredContratos = allContratos;
+            
+            if (vendedorId) {
+                filteredContratos = allContratos.filter(contrato => 
+                    contrato.vendedor && contrato.vendedor.id == vendedorId
+                );
+            }
+            
+            displayContratosInDashboard(filteredContratos);
+        }
+
+        // Sidebar toggle for mobile
+        document.getElementById('sidebarToggle')?.addEventListener('click', function() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('hidden');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infranet Cobranças</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+     <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-gray-50 font-sans">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar -->
+        <div id="sidebar" class="bg-blue-800 text-white w-64 flex-shrink-0 transition-all duration-300 ease-in-out flex flex-col" style="background-color: #1a365d;">
+            <div class="p-4 flex items-center justify-between border-b border-blue-700">
+                <div class="flex items-center">
+                    <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/logo2-removebg-preview%201.png" alt="Logo" class="h-10">
+                    <span class="logo-text ml-3 text-xl font-bold">Intranet Cobranças</span>
+                </div>
+            </div>
+            
+            <div class="flex-1 overflow-y-auto py-4">
+                <div class="px-4 mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-blue-300 mb-2">Menu Principal</h3>
+                    <ul>
+                       
+                       
+                        <li class="mb-1">
+                            <a href="#" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition">
+                                <i class="fas fa-landmark text-blue-300 w-6 text-center"></i>
+                                <span class="nav-text ml-3">Tribunais</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="#" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition">
+                                <i class="fas fa-file-contract text-blue-300 w-6 text-center"></i>
+                                <span class="nav-text ml-3">Documentos</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="#" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition">
+                                <i class="fas fa-user-tie text-blue-300 w-6 text-center"></i>
+                                <span class="nav-text ml-3">Clientes</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="#bookingModal" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition">
+                                <i class="fas fa-calendar-check text-blue-300 w-6 text-center"></i>
+                                <span class="nav-text ml-3">Agenda</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="#" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition">
+                                <i class="fas fa-book text-blue-300 w-6 text-center"></i>
+                                <span class="nav-text ml-3">Legislação</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="#" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition">
+                                <i class="fas fa-handshake text-blue-300 w-6 text-center"></i>
+                                <span class="nav-text ml-3">Acordos</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="px-4 mb-6">
+                    <h3 class="text-xs uppercase tracking-wider text-blue-300 mb-2">Meus Links</h3>
+                    <ul>
+                        <li class="mb-1">
+                            <a href="https://lealcobrancas149102.rm.cloudtotvs.com.br/FrameHTML/web/app/RH/PortalMeuRH/#/login" target="_blank" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition" >
+                                <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/Group%2012.png" class="h-5 w-6 object-contain">
+                                <span class="nav-text ml-3" >Ponto Digital</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="http://chamados.lealcob.com.br/otrs/customer.pl" target="_blank" class="flex items-center px-3 py-2 rounded hover:bg-blue-700 transition">
+                                <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/Group%2013.png" class="h-5 w-6 object-contain">
+                                <span class="nav-text ml-3">Abrir Chamados</span>
+                            </a>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="p-4 border-t border-blue-700">
+                <button id="toggleSidebar" class="w-full flex items-center justify-center text-blue-200 hover:text-white transition">
+                    <i class="fas fa-chevron-left expand-btn"></i>
+                    <span class="nav-text ml-2"></span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <!-- Header -->
+            <header class="bg-white shadow-sm">
+                <div class="px-6 py-4 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Bem-vindo à nova intranet da Leal Cobranças</h1>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <button class="p-2 rounded-full hover:bg-gray-100">
+                                <i class="fas fa-bell text-gray-600"></i>
+                                <span class="notification-dot"></span>
+                            </button>
+                        </div>
+                        
+                    </div>
+                </div>
+            </header>
+            
+           <!-- Content -->
+<main class="p-6">
+  <div class="mb-8">
+    <p class="text-gray-600 mb-6">Aqui você encontrará informativos, documentos, vagas e links úteis.</p>
+
+    <!-- Alerts -->
+    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8 rounded-lg shadow-sm">
+            <div class="flex items-center mb-2">
+                <i class="fas fa-exclamation-circle text-yellow-500 mr-2 text-xl"></i>
+                <h2 class="text-xl font-semibold text-gray-800">Atenção!</h2>
+            </div>
+            <ul class="space-y-2 pl-2">
+                <li class="alert-item text-gray-700">Nova política de segurança foi atualizada</li>
+                <li class="alert-item text-gray-700">Reunião geral amanhã às 14h</li>
+                <li class="alert-item text-gray-700">Novo sistema de chamados disponível</li>
+            </ul>
+        </div>
+
+     <main class="container mx-auto px-4 py-8">
+        <!-- Hero Section -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-6 md:mb-0">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Sala de Reuniões Corporativa</h2>
+                    <p class="text-gray-600 mb-6">Agende agora mesmo a nossa sala de reuniões equipada com tecnologia de ponta para suas apresentações e encontros profissionais.</p>
+                    <button id="openBookingBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                        <i class="fas fa-calendar-plus mr-2"></i>Agendar Sala
+                    </button>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1612550761236-e813928f7271?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Section -->
+        <section class="bg-white rounded-lg shadow-md p-6 mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Agendamentos da Sala de Reunião</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Calendar Section -->
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-700">Calendário de Disponibilidade</h3>
+                    <div class="mb-4 flex justify-between items-center">
+                        <button id="prevMonth" class="text-blue-600 hover:text-blue-800">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <h4 id="currentMonth" class="font-medium text-lg">Junho 2023</h4>
+                        <button id="nextMonth" class="text-blue-600 hover:text-blue-800">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-7 gap-1 mb-2">
+                        <div class="text-center font-medium text-gray-500 text-sm">Dom</div>
+                        <div class="text-center font-medium text-gray-500 text-sm">Seg</div>
+                        <div class="text-center font-medium text-gray-500 text-sm">Ter</div>
+                        <div class="text-center font-medium text-gray-500 text-sm">Qua</div>
+                        <div class="text-center font-medium text-gray-500 text-sm">Qui</div>
+                        <div class="text-center font-medium text-gray-500 text-sm">Sex</div>
+                        <div class="text-center font-medium text-gray-500 text-sm">Sáb</div>
+                    </div>
+                    <div id="calendarDays" class="grid grid-cols-7 gap-1">
+                        <!-- Calendar days will be generated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Time Slots Section -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-700">Horários Disponíveis</h3>
+                    <div id="selectedDateDisplay" class="mb-4 p-3 bg-blue-50 rounded-lg">
+                        <p class="text-blue-800">Selecione uma data no calendário para ver os horários disponíveis</p>
+                    </div>
+                    
+                    <div id="timeSlots" class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        <!-- Time slots will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bookings List -->
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Meus Agendamentos</h2>
+            
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white">
+                    <thead>
+                        <tr class="bg-gray-100 text-gray-600 uppercase text-sm leading-normal">
+                            <th class="py-3 px-6 text-left">Data</th>
+                            <th class="py-3 px-6 text-left">Horário</th>
+                            <th class="py-3 px-6 text-left">Duração</th>
+                            <th class="py-3 px-6 text-left">Participantes</th>
+                            <th class="py-3 px-6 text-left">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsList" class="text-gray-600 text-sm">
+                        <!-- Bookings will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <div id="noBookingsMessage" class="text-center py-8 text-gray-500">
+                <i class="fas fa-calendar-times text-4xl mb-4"></i>
+                <p>Você ainda não possui agendamentos.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 modal-hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">Agendar Sala de Reunião</h3>
+                    <button id="closeModalBtn" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form id="bookingForm">
+                    <div class="mb-4">
+                        <label for="bookingDate" class="block text-gray-700 mb-2">Data</label>
+                        <input type="date" id="bookingDate" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="bookingTime" class="block text-gray-700 mb-2">Horário</label>
+                        <select id="bookingTime" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" required>
+                            <option value="">Selecione um horário</option>
+                            <option value="08:00">08:00 - 09:00</option>
+                            <option value="09:00">09:00 - 10:00</option>
+                            <option value="10:00">10:00 - 11:00</option>
+                            <option value="11:00">11:00 - 12:00</option>
+                            <option value="13:00">13:00 - 14:00</option>
+                            <option value="14:00">14:00 - 15:00</option>
+                            <option value="15:00">15:00 - 16:00</option>
+                            <option value="16:00">16:00 - 17:00</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="bookingParticipants" class="block text-gray-700 mb-2">Participantes</label>
+                        <input type="number" id="bookingParticipants" min="1" max="20" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Número de participantes" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="bookingPurpose" class="block text-gray-700 mb-2">Finalidade</label>
+                        <textarea id="bookingPurpose" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Descreva o propósito da reunião"></textarea>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-3">
+                        <button type="button" id="cancelBookingBtn" class="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-100 transition">Cancelar</button>
+                        <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Confirmar Agendamento</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div id="confirmationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md">
+            <div class="p-6 text-center">
+                <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-100 mb-4">
+                    <i class="fas fa-check text-green-600 text-xl"></i>
+                </div>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">Agendamento Confirmado!</h3>
+                <p id="confirmationMessage" class="text-gray-500 mb-6"></p>
+                <button id="closeConfirmationBtn" class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+     
+                    
+                    <!-- Acesso Rápido -->
+                    <div class="mb-8">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Acesso rápido</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                            <a href="./docs/MA-001 - Política de Seguraça da Informação - Revisado - v2.pdf " target="_blank" class="card-hover bg-white p-4 rounded-lg shadow-sm border border-gray-100 transition duration-300 flex flex-col items-center text-center">
+                                <div class="bg-blue-100 p-3 rounded-full mb-3">
+                                    <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/shield-alt.png" class="h-6 w-6">
+                                </div>
+                                <span class="text-sm font-medium text-gray-700">Políticas de segurança</span>
+                            </a>
+                            <a href="./docs/PO002 - POLITICA DE MESA E TELA LIMPA.pdf" target="_blank" class="card-hover bg-white p-4 rounded-lg shadow-sm border border-gray-100 transition duration-300 flex flex-col items-center text-center">
+                                <div class="bg-blue-100 p-3 rounded-full mb-3">
+                                    <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/broom.png" class="h-6 w-6">
+                                </div>
+                                <span class="text-sm font-medium text-gray-700">Mesa limpa</span>
+                            </a>
+                            <a href="./docs/CO001 - CONTROLE DE PROTECAO FISICA.pdf" target="_blank" class="card-hover bg-white p-4 rounded-lg shadow-sm border border-gray-100 transition duration-300 flex flex-col items-center text-center">
+                                <div class="bg-blue-100 p-3 rounded-full mb-3">
+                                    <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/door-closed.png" class="h-6 w-6">
+                                </div>
+                                <span class="text-sm font-medium text-gray-700">Proteção física</span>
+                            </a>
+                            <a href="./docs/FO-009 - Matriz de Classificação da informação.pdf" target="_blank" class="card-hover bg-white p-4 rounded-lg shadow-sm border border-gray-100 transition duration-300 flex flex-col items-center text-center">
+                                <div class="bg-blue-100 p-3 rounded-full mb-3">
+                                    <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/folder.png" class="h-6 w-6">
+                                </div>
+                                <span class="text-sm font-medium text-gray-700">Classificação da informação</span>
+                            </a>
+                            <a href="#" class="card-hover bg-white p-4 rounded-lg shadow-sm border border-gray-100 transition duration-300 flex flex-col items-center text-center">
+                                <div class="bg-blue-100 p-3 rounded-full mb-3">
+                                    <img src="https://flourishing-bavarois-9710ba.netlify.app/assets/img/trash.png" class="h-6 w-6">
+                                </div>
+                                <span class="text-sm font-medium text-gray-700">Destruição de informações</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                   
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
